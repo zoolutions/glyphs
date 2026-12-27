@@ -104,6 +104,13 @@ RSpec.describe Glyphs::Icon do
   end
 
   describe "svg caching" do
+    # Phlex 3 reads a component's source to compile it on its first render, so
+    # that render happens before File.read is counted.
+    before do
+      Glyphs::LucideIcon.new(:house).call
+      Glyphs.reset_cache!
+    end
+
     it "reads the svg file once when caching is enabled" do
       allow(File).to receive(:read).and_call_original
 
