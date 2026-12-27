@@ -21,7 +21,7 @@ class Views::Docs::Pages::Installation < DocsUI::Page
         gem "glyphs"
       RUBY
       md <<~'MD'
-        glyphs depends on [phlex](https://www.phlex.fun) (~> 2.0) and
+        glyphs depends on [phlex](https://www.phlex.fun) (2 or 3) and
         [rails_icons](https://github.com/rails-designer/rails_icons) (>= 1.2) —
         rails_icons brings the sync generator and the `icons` gem, the pure-Ruby
         SVG renderer glyphs uses under the hood.

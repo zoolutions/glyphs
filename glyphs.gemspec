@@ -35,7 +35,7 @@ Gem::Specification.new do |s|
     "rubygems_mfa_required" => "true"
   }
   s.required_ruby_version = ">= 3.4"
-  s.add_dependency "phlex", "~> 2.0"
+  s.add_dependency "phlex", ">= 2.0", "< 4"
   s.add_dependency "rails_icons", "~> 1.2"
   s.add_dependency "zeitwerk", "~> 2.6"
 end

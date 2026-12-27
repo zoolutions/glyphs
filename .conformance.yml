@@ -16,6 +16,17 @@ main_only:
     reason: >-
       guards the boot-time writers (configure, register_library, finalize!, reset_configuration!), which only
       the main Ractor calls; the readers (configuration, svg_for) never take it
+  # Phlex 3's compiler state on glyphs' own kit and components, narrowed to Phlex's ivars.
+  - ancestor: Phlex::Kit
+    ivars: ["@__phlex_component_paths__"]
+    reason: >-
+      Phlex 3's own state: each kit component's constant path, written as the constant is added and read
+      only by Phlex's compiler, which runs on the main Ractor only
+  - ancestor: Phlex::SGML
+    ivars: ["@__phlex_source_stamps__"]
+    reason: >-
+      Phlex 3's own state: the size and mtime of a component's source, recorded and read only on the main
+      Ractor, where Phlex's compiler runs
   # Only the ivars Rails::Railtie's class methods write, so state glyphs adds to its Railtie is still audited.
   - ancestor: Rails::Railtie
     ivars: ["@rake_tasks", "@load_console", "@runner", "@generators", "@server", "@instance", "@railtie_name", "@load_index"]

@@ -28,12 +28,22 @@ icon names at lint time and autocorrect legacy icon helpers. Ruby gem, MIT licen
 ## Test / lint
 
 ```bash
-bundle exec rspec              # specs (Ruby 3.4, 4.0 and 4.1 in CI)
+bundle exec rspec              # specs, on Phlex 3 (Ruby 3.4, 4.0 and 4.1 in CI)
 bundle exec rubocop lib spec   # lint — CI lints lib + spec only; docs/ has its own .rubocop.yml
 ```
 
 `.github/workflows/main.yml` runs both, plus a separate lint/spec pair for `docs/`.
 `required_ruby_version` is `>= 3.4` (`glyphs.gemspec`) — match it if you touch the CI matrix.
+
+The gemspec takes Phlex 2 and Phlex 3. `Gemfile.lock` pins Phlex 3; CI also runs the specs on Phlex 2,
+through `gemfiles/phlex2.gemfile` (`PHLEX=2.0.0` picks one version). Its lockfile is copied from
+`Gemfile.lock` and never committed:
+
+```bash
+cp Gemfile.lock gemfiles/phlex2.gemfile.lock
+BUNDLE_GEMFILE=gemfiles/phlex2.gemfile bundle install
+BUNDLE_GEMFILE=gemfiles/phlex2.gemfile bundle exec rspec
+```
 
 Command output is condensed by rtk (PreToolUse hook). No project `.rtk/filters.toml`: every
 command this repo's agents run (`bundle exec rspec`, `bundle exec rubocop`) is already rewritten
@@ -81,7 +91,7 @@ Changelog entries go under `## [Unreleased]` in `CHANGELOG.md`, grouped by `### 
 
 - **Verify:** `bundle exec rubocop lib spec` · `bundle exec rspec` · docs app, before a PR touching `docs/`: `cd docs && bundle exec rubocop && bundle exec rspec`
 - **Specs:** fast loop `bundle exec rspec <file>`; full suite `bundle exec rspec` (Ractor subset `--tag ractor`); two worktrees at once: yes, no shared state
-- **CI:** `main.yml` jobs Lint, Gem Tests (Ruby 3.4 / 4.0 / 4.1), Docs Lint, Docs Tests; required checks (ruleset `main`) are only `conformance / Conformance settings` and `conformance / Conformance (Ruby 4.0)`; full suite on the PR; failure report none
+- **CI:** `main.yml` jobs Lint, Gem Tests (Ruby 3.4 / 4.0 / 4.1, on Phlex 3), Gem Tests (the same Rubies, Phlex 2; Ruby 3.4, Phlex 2.0.0), Docs Lint, Docs Tests; required checks (ruleset `main`) are only `conformance / Conformance settings` and `conformance / Conformance (Ruby 4.0)`; full suite on the PR; failure report none
 - **Review bot:** cubic
 - **Merge:** squash — `gh pr merge <PR> --squash --delete-branch` (no merge queue)
 - **PR contract:** body with summary and test plan; exactly one `type` label and at least one `area` label (`bin/labels infer <paths>`), never `status`; rendering or `docs/` changes attach before/after pictures (below)
