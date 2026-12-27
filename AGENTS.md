@@ -28,7 +28,7 @@ icon names at lint time and autocorrect legacy icon helpers. Ruby gem, MIT licen
 ## Test / lint
 
 ```bash
-bundle exec rspec              # specs (Ruby 3.4 and 4.0 in CI)
+bundle exec rspec              # specs (Ruby 3.4, 4.0 and 4.1 in CI)
 bundle exec rubocop lib spec   # lint — CI lints lib + spec only; docs/ has its own .rubocop.yml
 ```
 
@@ -81,7 +81,7 @@ Changelog entries go under `## [Unreleased]` in `CHANGELOG.md`, grouped by `### 
 
 - **Verify:** `bundle exec rubocop lib spec` · `bundle exec rspec` · docs app, before a PR touching `docs/`: `cd docs && bundle exec rubocop && bundle exec rspec`
 - **Specs:** fast loop `bundle exec rspec <file>`; full suite `bundle exec rspec` (Ractor subset `--tag ractor`); two worktrees at once: yes, no shared state
-- **CI:** `main.yml` jobs Lint, Gem Tests (Ruby 3.4 / 4.0), Docs Lint, Docs Tests; required checks (ruleset `main`) are only `conformance / Conformance settings` and `conformance / Conformance (Ruby 4.0)`; full suite on the PR; failure report none
+- **CI:** `main.yml` jobs Lint, Gem Tests (Ruby 3.4 / 4.0 / 4.1), Docs Lint, Docs Tests; required checks (ruleset `main`) are only `conformance / Conformance settings` and `conformance / Conformance (Ruby 4.0)`; full suite on the PR; failure report none
 - **Review bot:** cubic
 - **Merge:** squash — `gh pr merge <PR> --squash --delete-branch` (no merge queue)
 - **PR contract:** body with summary and test plan; exactly one `type` label and at least one `area` label (`bin/labels infer <paths>`), never `status`; rendering or `docs/` changes attach before/after pictures (below)

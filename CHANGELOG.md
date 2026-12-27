@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Ruby 4.1 is supported**: the specs run on it in CI and before a release.
 - **`config.merge_default_data` keeps a library's default data next to a
   call's own.** Off by default. The icons gem replaces a library's configured
   `default.data` with a call's `data:` hash, so a default marker such as
