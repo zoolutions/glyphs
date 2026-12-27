@@ -4,7 +4,15 @@
 
 ### Added
 
+- **Phlex 3 is supported, next to Phlex 2**: the gemspec takes phlex `>= 2.0`,
+  `< 4`. No component changed, and an app on Phlex 2 has nothing to do. The
+  specs run on both majors in CI.
 - **Ruby 4.1 is supported**: the specs run on it in CI and before a release.
+
+## [0.4.2] - 2026-11-12
+
+### Added
+
 - **`config.merge_default_data` keeps a library's default data next to a
   call's own.** Off by default. The icons gem replaces a library's configured
   `default.data` with a call's `data:` hash, so a default marker such as
@@ -14,17 +22,11 @@
   Cached and uncached renders are byte-identical, the cache key is unchanged,
   and a library with no default data renders as before. With it off, output is
   unchanged. Refs #40
-- **A non-main Ractor renders icons it has not cached.** A miss there used to
-  raise `Ractor::IsolationError` (`@configuration from Icons`), because the
-  icons gem reads an unshareable module ivar and parses with Nokogiri, which
-  only the main Ractor can run. `Glyphs::MainRactor` now renders the miss on
-  the main Ractor through [ractor-dispatch](https://github.com/jhawthorn/ractor-dispatch)
-  (Ruby 4.0+, a dependency of Rails 8.2's Active Support) and that Ractor's
-  cache keeps the markup, byte for byte the main Ractor's. The missing-icon
-  policy runs on the main Ractor too. Without ractor-dispatch the miss raises
-  `Glyphs::MainRactor::Unavailable` naming the icon, and `Glyphs.preload_svg`
-  still seeds a Ractor's cache. glyphs does not depend on ractor-dispatch: add
-  it outside Rails 8.2. Refs zoolutions/phlex-reactive#363
+
+## [0.4.1] - 2026-10-31
+
+### Added
+
 - **`config.raise_on_prunable` fails a render the prune would delete.** Off by
   default. With it on, typically in the test environment, rendering such an icon
   raises `Glyphs::PrunableIconError`, naming the library, variant and name, so a
@@ -42,6 +44,22 @@
   file itself had no dynamic icon call, so the icon raised
   `Icons::IconNotFound` in production only. Pruning can only keep a little more
   than before. Refs #35
+
+## [0.4.0] - 2026-10-18
+
+### Added
+
+- **A non-main Ractor renders icons it has not cached.** A miss there used to
+  raise `Ractor::IsolationError` (`@configuration from Icons`), because the
+  icons gem reads an unshareable module ivar and parses with Nokogiri, which
+  only the main Ractor can run. `Glyphs::MainRactor` now renders the miss on
+  the main Ractor through [ractor-dispatch](https://github.com/jhawthorn/ractor-dispatch)
+  (Ruby 4.0+, a dependency of Rails 8.2's Active Support) and that Ractor's
+  cache keeps the markup, byte for byte the main Ractor's. The missing-icon
+  policy runs on the main Ractor too. Without ractor-dispatch the miss raises
+  `Glyphs::MainRactor::Unavailable` naming the icon, and `Glyphs.preload_svg`
+  still seeds a Ractor's cache. glyphs does not depend on ractor-dispatch: add
+  it outside Rails 8.2. Refs zoolutions/phlex-reactive#363
 
 ## [0.3.0] - 2026-10-15
 

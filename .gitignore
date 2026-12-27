@@ -4,6 +4,7 @@
 /tmp/
 /coverage/
 *.gem
+/gemfiles/*.lock
 .rspec_status
 .ruby-lsp/
 codedb.snapshot

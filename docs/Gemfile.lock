@@ -2,7 +2,7 @@ PATH
   remote: ..
   specs:
     glyphs (0.4.2)
-      phlex (~> 2.0)
+      phlex (>= 2.0, < 4)
       rails_icons (~> 1.2)
       zeitwerk (~> 2.6)
 
