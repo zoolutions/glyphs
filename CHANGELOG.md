@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-27
+
 ### Added
 
 - **Phlex 3 is supported, next to Phlex 2**: the gemspec takes phlex `>= 2.0`,
