@@ -40,7 +40,7 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
       - name: Check the Phlex major
-        run: bundle exec ruby -e 'require "phlex"; puts Phlex::VERSION; exit Phlex::VERSION.start_with?("3.")'
+        run: bundle exec ruby -e 'v = Gem.loaded_specs["phlex"].version.to_s; puts v; exit v.start_with?("3.")'
       - name: Run specs
         run: bundle exec rspec
 
@@ -50,9 +50,10 @@ jobs:
   # freeze the copied lockfile.
   gem-test-phlex2:
     runs-on: ubuntu-26.04
-    name: Gem Tests (Ruby ${{ matrix.ruby }}, Phlex 2)
+    name: Gem Tests (Ruby ${{ matrix.ruby }}, Phlex ${{ matrix.phlex }})
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/phlex2.gemfile
+      PHLEX: ${{ matrix.requirement }}
     strategy:
       fail-fast: false
       matrix:
@@ -60,6 +61,15 @@ jobs:
           - "3.4"
           - "4.0"
           - "4.1"
+        phlex:
+          - "2"
+        requirement:
+          - "~> 2.4"
+        include:
+          # The oldest Phlex the gemspec takes, on the oldest Ruby.
+          - ruby: "3.4"
+            phlex: "2.0.0"
+            requirement: "2.0.0"
 
     steps:
       - uses: actions/checkout@v7
@@ -72,7 +82,7 @@ jobs:
           cp Gemfile.lock gemfiles/phlex2.gemfile.lock
           bundle install --jobs 4
       - name: Check the Phlex major
-        run: bundle exec ruby -e 'require "phlex"; puts Phlex::VERSION; exit Phlex::VERSION.start_with?("2.")'
+        run: bundle exec ruby -e 'v = Gem.loaded_specs["phlex"].version.to_s; puts v; exit v.start_with?("${{ matrix.phlex }}.") || v == "${{ matrix.phlex }}"'
       - name: Run specs
         run: bundle exec rspec
 

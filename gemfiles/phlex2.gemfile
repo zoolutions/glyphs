@@ -2,9 +2,10 @@
 
 # The bundle of CI's Phlex 2 jobs (.github/workflows/main.yml): the gem's own,
 # with Phlex 2 in place of the Phlex 3 that Gemfile.lock pins, since the gemspec
-# takes both. No lockfile is kept, so each run takes the newest 2.x. "~> 2.4",
-# not "~> 2.0": with the lock's refract 2, Bundler would settle on 2.3.2, the
-# last Phlex 2 that does not need refract 1.
+# takes both. No lockfile is kept, so each run takes the newest 2.x, or exactly
+# the version in PHLEX (CI's floor job sets the oldest the gemspec takes).
+# "~> 2.4", not "~> 2.0": with the lock's refract 2, Bundler would settle on
+# 2.3.2, the last Phlex 2 that does not need refract 1.
 eval_gemfile "../Gemfile"
 
-gem "phlex", "~> 2.4"
+gem "phlex", ENV.fetch("PHLEX", "~> 2.4")
